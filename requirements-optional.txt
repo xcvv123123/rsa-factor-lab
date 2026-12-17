@@ -1,0 +1,2 @@
+# Optional GMP acceleration. Without it, Python integers are used automatically.
+gmpy2>=2.1

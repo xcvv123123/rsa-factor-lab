@@ -1,0 +1,23 @@
+RSA 大整数分解实验与可视化平台
+
+一、启动
+1. 先将整个 ZIP 解压到本地文件夹，不要在压缩软件内直接运行。
+2. 电脑需安装 Python 3.10 或以上。
+3. Windows 双击 start.bat，浏览器将自动打开平台。
+4. 若端口占用，在项目文件夹打开终端：python server.py --port 8766 --open
+
+二、文件
+README.md：完整运行说明、实验命令、指标解释。
+docs/project_report.md：中文课程设计报告。
+docs/demo_guide.md：答辩演示步骤。
+docs/acceptance.md：实测验收记录。
+examples/：真实实验数据、trace、消融数据和批量配置。
+tests/：自动化测试源码。
+factorlab/：算法、计量、调度与统计源码。
+static/：中文 Web 前端源码。
+
+三、使用
+默认样本可直接点击“开始分解”。所有图表均来自实际运行数据。
+无需安装第三方包即可使用。可选 gmpy2 用于加速，不随 ZIP 捆绑。
+预算耗尽表示本次没有在预算内完成，不应理解成输入必然安全。
+ECM 和 QS 为教学实现，具体边界见 README 与项目报告。
