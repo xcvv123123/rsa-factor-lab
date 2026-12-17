@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#142b39">
+  <title>FactorLab · RSA 大整数分解实验室</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#single" aria-label="FactorLab 首页"><span class="brand-mark">ƒ</span><span>FactorLab<small>RSA 安全实验平台</small></span></a>
+    <div class="side-label">实验工作台</div>
+    <nav class="navigation" aria-label="主导航">
+      <button class="nav-button active" data-page="single"><span class="nav-icon">⌘</span>单次分解<span class="nav-num">01</span></button>
+      <button class="nav-button" data-page="batch"><span class="nav-icon">▥</span>批量实验<span class="nav-num">02</span></button>
+      <button class="nav-button" data-page="help"><span class="nav-icon">?</span>方法与帮助<span class="nav-num">03</span></button>
+    </nav>
+    <div class="sidebar-bottom"><div class="local-status"><span class="status-dot"></span>本地实验环境</div><p>可复现 · 可观测 · 可导出</p><span id="backend-label">正在连接计算后端…</span><div class="sidebar-formula">n = p × q</div></div>
+  </aside>
+  <div class="main-shell">
+    <header class="topbar"><div class="breadcrumbs">研究工作台 <span>/</span> <strong id="page-crumb">单次分解</strong></div><div class="topbar-right"><span class="offline-badge"><span class="status-dot"></span>离线优先</span><button id="history-button" class="text-button">实验记录 <span>↗</span></button></div></header>
+    <main>
+      <div id="global-message" class="message hidden" role="alert"></div>
+      <section class="page active" id="page-single" aria-labelledby="single-title">
+        <div class="page-heading"><div><div class="eyebrow">INTEGER FACTORIZATION / 01</div><h1 id="single-title">从一个整数，观察算法如何工作。</h1><p>选择分解方法，追踪算术操作，比较时间与运算成本。</p></div><span class="heading-stamp">RSA<br><b>LAB</b></span></div>
+        <div class="workspace-grid">
+          <div class="config-column">
+            <section class="card input-card"><div class="card-heading"><h2><span class="step-index">1</span>实验配置</h2><span class="small-tag">可复现输入</span></div>
+              <form id="single-form">
+                <label for="n-input">待分解整数 <span class="label-note">十进制</span></label>
+                <textarea id="n-input" class="number-input" rows="3" spellcheck="false" required>1000036000099</textarea>
+                <div class="input-foot"><span id="n-bits">40 bit · 13 位十进制数</span><button class="text-button" type="button" id="demo-button">载入小规模示例</button></div>
+                <div class="generator-box"><div class="subheading">生成实验样本</div><div class="generator-controls"><select id="generate-bits" aria-label="生成位数"><option value="32">32 bit</option><option value="64" selected>64 bit</option><option value="80">80 bit</option><option value="96">96 bit</option><option value="112">112 bit</option><option value="128">128 bit</option><option value="144">144 bit</option><option value="160">160 bit</option></select><select id="generate-profile" aria-label="样本结构"><option value="balanced">平衡素因子</option><option value="close">相近素因子</option><option value="small">含较小因子</option><option value="smooth">p − 1 光滑</option></select><button id="generate-button" type="button" class="button button-secondary compact">生成 ↗</button></div><p id="generate-note">种子相同会生成相同样本；生成结果保留真实因子供校验。</p></div>
+                <label for="algorithm">分解算法</label><select id="algorithm"><option value="adaptive">自适应调度 · Adaptive</option><option value="round_robin">轮转调度 · Round Robin</option><option value="trial">试除法</option><option value="fermat">Fermat 分解</option><option value="rho">Pollard ρ / Brent</option><option value="pminus1">Pollard p − 1</option><option value="pplus1">Williams p + 1</option><option value="ecm">椭圆曲线法 · ECM</option><option value="qs">二次筛法 · QS</option></select><p id="algorithm-description" class="field-help">依据整数结构分配预算，依次尝试适合的分解方法。</p>
+                <div class="field-row"><div><label for="time-limit">时间预算 <span class="label-note">秒</span></label><input id="time-limit" type="number" min="0.1" max="30" step="0.1" value="3" required></div><div><label for="max-ops">运算预算</label><input id="max-ops" type="number" min="100" max="2000000" step="100" value="200000" required></div></div>
+                <div class="field-row"><div><label for="seed">随机种子</label><input id="seed" type="number" min="0" max="2147483647" value="42" required></div><div><label for="trace-mode">追踪模式</label><select id="trace-mode"><option value="sampled" selected>采样记录</option><option value="full">完整记录（有上限）</option><option value="off">关闭追踪</option></select></div></div>
+                <details class="advanced"><summary>算法参数<span>+</span></summary><div class="field-row"><div><label for="b1">光滑界 B₁</label><input id="b1" type="number" min="10" max="50000" value="1000"></div><div><label for="curves">ECM 曲线数</label><input id="curves" type="number" min="1" max="100" value="12"></div></div><label class="checkbox-label"><input id="brent" type="checkbox" checked>ρ 使用 Brent 优化</label></details>
+                <div class="run-actions"><button class="button button-primary" type="submit" id="run-single"><span>开始分解</span><span>→</span></button><button class="button button-danger hidden" type="button" id="cancel-single">停止</button></div>
+                <p class="privacy-note">全部计算在本机完成。大整数以字符串传输，避免精度丢失。</p>
+              </form>
+            </section>
+          </div>
+          <div class="results-column">
+            <section class="card result-card"><div class="card-heading"><h2><span class="step-index">2</span>分解结果</h2><span id="single-status" class="status-chip neutral">等待实验</span></div>
+              <div id="single-progress" class="progress-strip hidden"><div class="progress-line"><i></i></div><p>计算任务运行中，达到时间或运算预算后自动停止…</p></div>
+              <div id="factor-result" class="factor-result empty-result"><div class="empty-symbol">n → p × q</div><h3>每一次分解，都有迹可循</h3><p>左侧输入整数并开始实验。结果会给出分解因子、实际耗时与操作计数。</p></div>
+              <div class="metric-grid"><div class="metric"><span>总耗时</span><strong id="metric-time">—<small> ms</small></strong><em>包含追踪与调度</em></div><div class="metric"><span>算术操作</span><strong id="metric-ops">—</strong><em>所有计数操作</em></div><div class="metric"><span>乘法 / 平方</span><strong id="metric-mults">—</strong><em>普通与模运算合计</em></div><div class="metric"><span>估算峰值空间</span><strong id="metric-memory">—</strong><em>操作数位宽估算，非 RSS</em></div></div>
+              <div id="result-detail" class="result-detail hidden"></div>
+              <div id="single-exports" class="export-row hidden"><span>导出本次实验</span><a id="export-json" href="#">JSON 数据 ↗</a><a id="export-trace" href="#">JSONL 追踪 ↗</a><a id="export-report" href="#" target="_blank" rel="noopener">实验报告 ↗</a></div>
+            </section>
+            <section class="card visualization-card"><div class="card-heading"><h2><span class="step-index">3</span>过程回放</h2><span id="trace-count" class="small-tag">尚无记录</span></div>
+              <div class="visual-toolbar"><div class="segmented" role="group" aria-label="可视化视图"><button class="active" data-view="arithmetic">算术轨迹</button><button data-view="rho">ρ 迭代</button><button data-view="ecm">ECM 曲线</button><button data-view="qs">QS 关系</button></div><span class="visual-caption" id="visual-caption">真实记录 · 按操作顺序</span></div>
+              <div id="visual-stage" class="visual-stage"><div class="chart-placeholder"><span>∿</span><p>运行实验后查看真实过程数据</p></div></div>
+              <div class="replay-controls"><button class="icon-button" id="replay-toggle" aria-label="播放追踪" disabled>▶</button><button class="icon-button" id="replay-step" aria-label="前进一步" disabled>▷</button><input type="range" id="replay-range" min="0" max="0" value="0" aria-label="当前追踪位置" disabled><span id="replay-position">0 / 0</span></div>
+              <div id="selected-operation" class="selected-operation">选择一条操作记录，查看操作数、结果与计时。</div>
+              <div class="trace-notice" id="trace-notice">采样模式保留部分操作与关键事件；完整模式也受记录上限约束。操作计数独立于记录条数。</div>
+              <details class="trace-table-panel"><summary>算术操作明细 <span id="trace-table-count">0 条</span></summary><div class="trace-filters"><label>方法 <select id="trace-algorithm"><option value="all">全部算法</option></select></label><label>操作 <select id="trace-operation"><option value="all">全部操作</option></select></label></div><div class="table-scroll"><table><thead><tr><th>操作 ID</th><th>算法</th><th>操作</th><th>位宽 A / B / 结果</th><th>耗时</th></tr></thead><tbody id="trace-tbody"><tr><td colspan="5" class="table-empty">尚无追踪记录</td></tr></tbody></table></div><p class="table-note">最多展示当前筛选的前 500 条，完整数据可导出 JSONL。</p></details>
+            </section>
+            <section id="attempts-card" class="card hidden"><div class="card-heading"><h2>调度尝试</h2><span class="small-tag">实际执行顺序</span></div><div id="attempts-list" class="attempts-list"></div></section>
+          </div>
+        </div>
+      </section>
+      <section class="page" id="page-batch" aria-labelledby="batch-title">
+        <div class="page-heading"><div><div class="eyebrow">REPRODUCIBLE BENCHMARK / 02</div><h1 id="batch-title">让比较建立在真实测量上。</h1><p>按位数、因子结构与随机种子生成样本，统一预算比较算法表现。</p></div><span class="heading-stamp">RUN<br><b>SET</b></span></div>
+        <section class="card batch-config"><form id="batch-form"><div class="batch-form-grid"><div><label>整数位数</label><div class="chip-options" id="batch-bits"><label><input type="checkbox" value="64" checked><span>64</span></label><label><input type="checkbox" value="80" checked><span>80</span></label><label><input type="checkbox" value="96"><span>96</span></label><label><input type="checkbox" value="112"><span>112</span></label><label><input type="checkbox" value="128"><span>128</span></label><label><input type="checkbox" value="144"><span>144</span></label><label><input type="checkbox" value="160"><span>160</span></label></div></div><div><label>样本结构</label><div class="checkbox-options" id="batch-profiles"><label><input type="checkbox" value="balanced">平衡因子</label><label><input type="checkbox" value="small" checked>较小因子</label><label><input type="checkbox" value="close" checked>相近因子</label><label><input type="checkbox" value="smooth">p − 1 光滑</label></div></div></div>
+          <div class="batch-algorithms"><label>算法对照组</label><div id="batch-algorithms" class="checkbox-options"><label><input type="checkbox" value="trial">试除法</label><label><input type="checkbox" value="fermat">Fermat</label><label><input type="checkbox" value="rho" checked>Pollard ρ</label><label><input type="checkbox" value="pminus1">p − 1</label><label><input type="checkbox" value="pplus1">p + 1</label><label><input type="checkbox" value="ecm">ECM</label><label><input type="checkbox" value="qs">QS</label><label><input type="checkbox" value="adaptive" checked>自适应调度</label><label><input type="checkbox" value="round_robin">轮转调度</label></div></div>
+          <div class="batch-budget-row"><div><label for="batch-repeats">每组重复次数</label><input id="batch-repeats" type="number" min="1" max="10" value="1"></div><div><label for="batch-time">单次预算 / 秒</label><input id="batch-time" type="number" min="0.1" max="30" step="0.1" value="2"></div><div><label for="batch-ops">单次运算预算</label><input id="batch-ops" type="number" min="100" max="2000000" value="100000"></div><div><label for="batch-seed">基础种子</label><input id="batch-seed" type="number" min="0" max="2147483647" value="42"></div><button id="run-batch" class="button button-primary" type="submit">开始批量实验 →</button><button id="cancel-batch" class="button button-danger hidden" type="button">停止</button></div><p class="field-help">算法共享相同样本，批量实验关闭逐操作追踪，以减少记录开销；未完成分解的样本仍计入成功率。</p></form></section>
+        <div class="section-line"><h2>实验结果</h2><span id="batch-status" class="status-chip neutral">等待实验</span><div id="batch-exports" class="export-row hidden"><a id="batch-export-csv" href="#">CSV 明细 ↗</a><a id="batch-export-json" href="#">JSON 数据 ↗</a><a id="batch-export-report" href="#" target="_blank" rel="noopener">实验报告 ↗</a></div></div><div id="batch-progress" class="batch-progress hidden"><div class="progress-line"><i id="batch-progress-fill"></i></div><span id="batch-progress-text">0 / 0</span></div>
+        <div class="chart-grid"><section class="card"><div class="card-heading"><h2>测量耗时</h2><span class="small-tag">中位数 · ms</span></div><div id="batch-time-chart" class="batch-chart"><div class="chart-placeholder"><span>▥</span><p>完成实验后生成测量图表</p></div></div></section><section class="card"><div class="card-heading"><h2>分解成功率</h2><span class="small-tag">预算内完成</span></div><div id="batch-success-chart" class="batch-chart"><div class="chart-placeholder"><span>↗</span><p>成功率按各组真实运行次数统计</p></div></div></section></div>
+        <section class="card"><div class="card-heading"><h2>统计汇总</h2><span id="batch-row-count" class="small-tag">0 次运行</span></div><div class="table-scroll"><table><thead><tr><th>算法</th><th>位数</th><th>结构</th><th>成功 / 总数</th><th>中位耗时</th><th>T50 / T90</th><th>中位操作数</th></tr></thead><tbody id="batch-tbody"><tr><td colspan="7" class="table-empty">尚无批量实验数据</td></tr></tbody></table></div></section>
+        <section class="card fit-card"><div class="card-heading"><h2>复杂度拟合与外推</h2><span class="small-tag warning">探索性分析</span></div><p>对实验规模内的测量作统计拟合。预算截断、样本结构与实现常数都会影响结果，外推值不能作为真实 RSA 安全年限或破解时间。</p><div id="batch-fits" class="fit-content">至少需要多个有效位数点才能形成拟合；无法拟合时会保留原因。</div></section>
+      </section>
+      <section class="page" id="page-help" aria-labelledby="help-title">
+        <div class="page-heading"><div><div class="eyebrow">METHODS & MEASUREMENT / 03</div><h1 id="help-title">读懂一次实验。</h1><p>输入、算法、指标与结论，都应有明确的含义。</p></div></div>
+        <div class="help-grid"><section class="card"><div class="card-heading"><h2>快速开始</h2></div><ol class="help-steps"><li><b>先运行内置小样本。</b>默认模数为两个相近素数的乘积，可快速确认环境。</li><li><b>选择样本结构和算法。</b>Fermat 适合相近因子，p − 1 依赖因子的光滑结构，ρ 通常适合较小因子。</li><li><b>设置明确预算。</b>时间与运算预算任一耗尽都会停止；未分解只表示本次预算内未完成。</li><li><b>回放与导出。</b>查看真实操作与算法事件，导出 JSON、JSONL 或独立 HTML 报告。</li></ol></section><section class="card"><div class="card-heading"><h2>指标口径</h2></div><dl class="metric-definitions"><dt>总耗时</dt><dd>从算法实验开始到结束的墙钟时间，包含追踪和调度开销。</dd><dt>算术耗时</dt><dd>被插桩算术操作所记录的耗时合计。Python 调用、计时与记录存在额外开销。</dd><dt>乘法 / 平方</dt><dd>mul、sqr、mulmod、sqrmod 四类操作的计数之和。powmod 作为一次操作计数，内部乘法不展开。</dd><dt>估算峰值空间</dt><dd>按单次操作中操作数与结果的位宽估算原始整数载荷，是空间下界代理；未计对象头、追踪与算法工作区，不能解释为进程峰值内存 RSS。</dd><dt>采样与计数</dt><dd>操作预算使用全部操作计数；追踪记录可以采样、截断或关闭。可视化仅呈现实际记录。</dd></dl></section></div>
+        <section class="card"><div class="card-heading"><h2>算法说明</h2><span class="small-tag">教学实现</span></div><div id="algorithm-guide" class="algorithm-guide"></div></section>
+        <section class="card boundary-card"><h2>实验结论的适用范围</h2><p>本平台支持 32–160 bit 教学样本生成与预算内分解实验，ECM 实现第一阶段，QS 为基础教学实现。平衡的 160 bit 合数可能无法在交互预算内完成分解。现代 RSA 常用模数远大于本平台的实验样本；小规模测量与拟合无法直接证明实际密钥的安全性，也不能替代专业密钥审计。</p><p>固定种子能复现随机选择与样本；运行时间会随机器、负载和追踪模式变化。比较算法时应使用同一样本、预算与追踪配置，并进行重复实验。</p></section>
+      </section>
+      <footer class="footer"><span>FactorLab <b>·</b> RSA 大整数分解实验与可视化平台</span><span>数据来自本地实际计算</span></footer>
+    </main>
+  </div>
+</div>
+<dialog id="history-dialog"><div class="dialog-heading"><div><div class="eyebrow">LOCAL HISTORY</div><h2>实验记录</h2></div><button id="close-history" class="icon-button" aria-label="关闭记录">×</button></div><p class="field-help">本地保存的实验任务，可重新查看结果和导出数据。</p><div id="history-list" class="history-list">正在读取…</div></dialog>
+<div id="toast" class="toast hidden" role="status"></div>
+</body>
+</html>
