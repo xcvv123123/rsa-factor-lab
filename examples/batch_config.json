@@ -1,0 +1,12 @@
+{
+  "kind": "batch",
+  "bits": [64, 80, 96, 112, 128, 144, 160],
+  "profiles": ["close", "small"],
+  "repeats": 2,
+  "algorithms": ["adaptive", "round_robin"],
+  "time_limit": 0.5,
+  "max_ops": 30000,
+  "seed": 42,
+  "trace_mode": "off",
+  "params": {"B1": 1000, "curves": 12, "brent": true}
+}

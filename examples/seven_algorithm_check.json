@@ -1,0 +1,409 @@
+[
+  {
+    "n": "1022117",
+    "bits": 20,
+    "algorithm": "trial",
+    "status": "factored",
+    "factors": [
+      "1009",
+      "1013"
+    ],
+    "factor_primality": [
+      true,
+      true
+    ],
+    "verified": true,
+    "elapsed_ms": 2.074499992886558,
+    "arithmetic_ms": 0.1622,
+    "metrics": {
+      "operations": 1009,
+      "counts": {
+        "mod": 505,
+        "isqrt": 1,
+        "add": 503
+      },
+      "estimated_peak_bytes": 5,
+      "trace_overhead_ms": 1.4166
+    },
+    "attempts": [
+      {
+        "algorithm": "trial",
+        "status": "factored",
+        "elapsed_ms": 2.01500000548549,
+        "operations": 1009,
+        "time_budget": 0.9999889000027906,
+        "operation_budget": 100000,
+        "seed": 42
+      }
+    ],
+    "trace_truncated": true,
+    "trace_dropped": 706,
+    "trace_mode": "sampled",
+    "seed": 42,
+    "backend": "python-int",
+    "params": {
+      "B1": 100,
+      "curves": 12
+    },
+    "time_limit": 1,
+    "max_ops": 100000,
+    "notes": [
+      "运算数统计代理调用；模幂内部的乘法不拆分计数。",
+      "内存为运算数位宽估算，非进程峰值内存。",
+      "素性预检不计入代理运算，但计入墙钟时间。",
+      "分解输出为两个约数，可能仍为合数；素性字段使用 Miller–Rabin 检验。"
+    ]
+  },
+  {
+    "n": "1022117",
+    "bits": 20,
+    "algorithm": "fermat",
+    "status": "factored",
+    "factors": [
+      "1009",
+      "1013"
+    ],
+    "factor_primality": [
+      true,
+      true
+    ],
+    "verified": true,
+    "elapsed_ms": 0.062400009483098984,
+    "arithmetic_ms": 0.0029,
+    "metrics": {
+      "operations": 9,
+      "counts": {
+        "mod": 1,
+        "isqrt": 2,
+        "sqr": 3,
+        "add": 1,
+        "sub": 2
+      },
+      "estimated_peak_bytes": 6,
+      "trace_overhead_ms": 0.0161
+    },
+    "attempts": [
+      {
+        "algorithm": "fermat",
+        "status": "factored",
+        "elapsed_ms": 0.035200006095692515,
+        "operations": 9,
+        "time_budget": 0.9999937000102364,
+        "operation_budget": 100000,
+        "seed": 42
+      }
+    ],
+    "trace_truncated": false,
+    "trace_dropped": 0,
+    "trace_mode": "sampled",
+    "seed": 42,
+    "backend": "python-int",
+    "params": {
+      "B1": 100,
+      "curves": 12
+    },
+    "time_limit": 1,
+    "max_ops": 100000,
+    "notes": [
+      "运算数统计代理调用；模幂内部的乘法不拆分计数。",
+      "内存为运算数位宽估算，非进程峰值内存。",
+      "素性预检不计入代理运算，但计入墙钟时间。",
+      "分解输出为两个约数，可能仍为合数；素性字段使用 Miller–Rabin 检验。"
+    ]
+  },
+  {
+    "n": "1022117",
+    "bits": 20,
+    "algorithm": "rho",
+    "status": "factored",
+    "factors": [
+      "1009",
+      "1013"
+    ],
+    "factor_primality": [
+      true,
+      true
+    ],
+    "verified": true,
+    "elapsed_ms": 0.305499997921288,
+    "arithmetic_ms": 0.0232,
+    "metrics": {
+      "operations": 125,
+      "counts": {
+        "mod": 31,
+        "sqrmod": 30,
+        "add": 30,
+        "sub": 15,
+        "mulmod": 15,
+        "gcd": 4
+      },
+      "estimated_peak_bytes": 8,
+      "trace_overhead_ms": 0.1791
+    },
+    "attempts": [
+      {
+        "algorithm": "rho",
+        "status": "factored",
+        "elapsed_ms": 0.281400018138811,
+        "operations": 125,
+        "time_budget": 0.9999956999963615,
+        "operation_budget": 100000,
+        "seed": 42
+      }
+    ],
+    "trace_truncated": false,
+    "trace_dropped": 0,
+    "trace_mode": "sampled",
+    "seed": 42,
+    "backend": "python-int",
+    "params": {
+      "B1": 100,
+      "curves": 12
+    },
+    "time_limit": 1,
+    "max_ops": 100000,
+    "notes": [
+      "运算数统计代理调用；模幂内部的乘法不拆分计数。",
+      "内存为运算数位宽估算，非进程峰值内存。",
+      "素性预检不计入代理运算，但计入墙钟时间。",
+      "分解输出为两个约数，可能仍为合数；素性字段使用 Miller–Rabin 检验。"
+    ]
+  },
+  {
+    "n": "1022117",
+    "bits": 20,
+    "algorithm": "pminus1",
+    "status": "factored",
+    "factors": [
+      "1009",
+      "1013"
+    ],
+    "factor_primality": [
+      true,
+      true
+    ],
+    "verified": true,
+    "elapsed_ms": 0.09720001253299415,
+    "arithmetic_ms": 0.005,
+    "metrics": {
+      "operations": 14,
+      "counts": {
+        "mod": 1,
+        "gcd": 5,
+        "powmod": 4,
+        "sub": 4
+      },
+      "estimated_peak_bytes": 7,
+      "trace_overhead_ms": 0.0248
+    },
+    "attempts": [
+      {
+        "algorithm": "pminus1",
+        "status": "factored",
+        "elapsed_ms": 0.07650000043213367,
+        "operations": 14,
+        "time_budget": 0.9999958999978844,
+        "operation_budget": 100000,
+        "seed": 42
+      }
+    ],
+    "trace_truncated": false,
+    "trace_dropped": 0,
+    "trace_mode": "sampled",
+    "seed": 42,
+    "backend": "python-int",
+    "params": {
+      "B1": 100,
+      "curves": 12
+    },
+    "time_limit": 1,
+    "max_ops": 100000,
+    "notes": [
+      "运算数统计代理调用；模幂内部的乘法不拆分计数。",
+      "内存为运算数位宽估算，非进程峰值内存。",
+      "素性预检不计入代理运算，但计入墙钟时间。",
+      "分解输出为两个约数，可能仍为合数；素性字段使用 Miller–Rabin 检验。"
+    ]
+  },
+  {
+    "n": "1022117",
+    "bits": 20,
+    "algorithm": "pplus1",
+    "status": "factored",
+    "factors": [
+      "1009",
+      "1013"
+    ],
+    "factor_primality": [
+      true,
+      true
+    ],
+    "verified": true,
+    "elapsed_ms": 0.3941000031773001,
+    "arithmetic_ms": 0.0308,
+    "metrics": {
+      "operations": 166,
+      "counts": {
+        "mod": 55,
+        "sqr": 1,
+        "sub": 55,
+        "gcd": 5,
+        "mulmod": 25,
+        "sqrmod": 25
+      },
+      "estimated_peak_bytes": 8,
+      "trace_overhead_ms": 0.239
+    },
+    "attempts": [
+      {
+        "algorithm": "pplus1",
+        "status": "factored",
+        "elapsed_ms": 0.3693999897222966,
+        "operations": 166,
+        "time_budget": 0.9999964000016917,
+        "operation_budget": 100000,
+        "seed": 42
+      }
+    ],
+    "trace_truncated": false,
+    "trace_dropped": 0,
+    "trace_mode": "sampled",
+    "seed": 42,
+    "backend": "python-int",
+    "params": {
+      "B1": 100,
+      "curves": 12
+    },
+    "time_limit": 1,
+    "max_ops": 100000,
+    "notes": [
+      "运算数统计代理调用；模幂内部的乘法不拆分计数。",
+      "内存为运算数位宽估算，非进程峰值内存。",
+      "素性预检不计入代理运算，但计入墙钟时间。",
+      "分解输出为两个约数，可能仍为合数；素性字段使用 Miller–Rabin 检验。"
+    ]
+  },
+  {
+    "n": "1022117",
+    "bits": 20,
+    "algorithm": "ecm",
+    "status": "factored",
+    "factors": [
+      "1009",
+      "1013"
+    ],
+    "factor_primality": [
+      true,
+      true
+    ],
+    "verified": true,
+    "elapsed_ms": 0.3513999981805682,
+    "arithmetic_ms": 0.0371,
+    "metrics": {
+      "operations": 124,
+      "counts": {
+        "mod": 21,
+        "sqrmod": 8,
+        "mulmod": 14,
+        "sub": 26,
+        "sqr": 9,
+        "mul": 17,
+        "add": 15,
+        "gcd": 8,
+        "inv": 6
+      },
+      "estimated_peak_bytes": 18,
+      "trace_overhead_ms": 0.185
+    },
+    "attempts": [
+      {
+        "algorithm": "ecm",
+        "status": "factored",
+        "elapsed_ms": 0.32649998320266604,
+        "operations": 124,
+        "time_budget": 0.9999955999956001,
+        "operation_budget": 100000,
+        "seed": 42
+      }
+    ],
+    "trace_truncated": false,
+    "trace_dropped": 0,
+    "trace_mode": "sampled",
+    "seed": 42,
+    "backend": "python-int",
+    "params": {
+      "B1": 100,
+      "curves": 12
+    },
+    "time_limit": 1,
+    "max_ops": 100000,
+    "notes": [
+      "运算数统计代理调用；模幂内部的乘法不拆分计数。",
+      "内存为运算数位宽估算，非进程峰值内存。",
+      "素性预检不计入代理运算，但计入墙钟时间。",
+      "分解输出为两个约数，可能仍为合数；素性字段使用 Miller–Rabin 检验。"
+    ]
+  },
+  {
+    "n": "1022117",
+    "bits": 20,
+    "algorithm": "qs",
+    "status": "factored",
+    "factors": [
+      "1009",
+      "1013"
+    ],
+    "factor_primality": [
+      true,
+      true
+    ],
+    "verified": true,
+    "elapsed_ms": 2.9685999907087535,
+    "arithmetic_ms": 0.2356,
+    "metrics": {
+      "operations": 1511,
+      "counts": {
+        "mod": 594,
+        "isqrt": 1,
+        "sqr": 258,
+        "powmod": 41,
+        "sqrmod": 11,
+        "mulmod": 8,
+        "sub": 258,
+        "floordiv": 337,
+        "gcd": 2,
+        "add": 1
+      },
+      "estimated_peak_bytes": 8,
+      "trace_overhead_ms": 2.0491
+    },
+    "attempts": [
+      {
+        "algorithm": "qs",
+        "status": "factored",
+        "elapsed_ms": 2.933099982328713,
+        "operations": 1511,
+        "time_budget": 0.9999954999948386,
+        "operation_budget": 100000,
+        "seed": 42
+      }
+    ],
+    "trace_truncated": true,
+    "trace_dropped": 1177,
+    "trace_mode": "sampled",
+    "seed": 42,
+    "backend": "python-int",
+    "params": {
+      "B1": 100,
+      "curves": 12
+    },
+    "time_limit": 1,
+    "max_ops": 100000,
+    "notes": [
+      "运算数统计代理调用；模幂内部的乘法不拆分计数。",
+      "内存为运算数位宽估算，非进程峰值内存。",
+      "素性预检不计入代理运算，但计入墙钟时间。",
+      "分解输出为两个约数，可能仍为合数；素性字段使用 Miller–Rabin 检验。"
+    ]
+  }
+]
